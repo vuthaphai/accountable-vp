@@ -1,7 +1,38 @@
 services:
-  backend:
+  acc-bff-service:
     build:
       context: ./backend
+      args:
+        MODULE: acc-bff-service
+    ports:
+      - "8080:8080"
+    environment:
+      SERVICES_AUTH_URL: http://acc-auth-service:8081
+      SERVICES_DASHBOARD_URL: http://acc-dashboard-service:8083
+      SERVICES_DEAL_URL: http://acc-deal-service:8084
+      SERVICES_ORGANIZATION_URL: http://acc-organization-service:8086
+      SERVICES_ADAPTER_URL: http://acc-data-adapter-service:8085
+    depends_on:
+      - acc-auth-service
+      - acc-dashboard-service
+      - acc-deal-service
+      - acc-organization-service
+
+  acc-auth-service:
+    build:
+      context: ./backend
+      args:
+        MODULE: acc-auth-service
+    ports:
+      - "8081:8081"
+
+  acc-data-adapter-service:
+    build:
+      context: ./backend
+      args:
+        MODULE: acc-data-adapter-service
+    ports:
+      - "8085:8085"
     environment:
       SPRING_R2DBC_URL: r2dbc:postgresql://host.docker.internal:5432/accountable
       SPRING_R2DBC_USERNAME: postgres
@@ -9,10 +40,44 @@ services:
       SPRING_LIQUIBASE_URL: jdbc:postgresql://host.docker.internal:5432/accountable
       SPRING_LIQUIBASE_USERNAME: postgres
       SPRING_LIQUIBASE_PASSWORD: Vp123456
-    ports:
-      - "8080:8080"
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
+  acc-dashboard-service:
+    build:
+      context: ./backend
+      args:
+        MODULE: acc-dashboard-service
+    ports:
+      - "8083:8083"
+    environment:
+      SERVICES_ADAPTER_URL: http://acc-data-adapter-service:8085
+    depends_on:
+      - acc-data-adapter-service
+
+  acc-deal-service:
+    build:
+      context: ./backend
+      args:
+        MODULE: acc-deal-service
+    ports:
+      - "8084:8084"
+    environment:
+      SERVICES_ADAPTER_URL: http://acc-data-adapter-service:8085
+    depends_on:
+      - acc-data-adapter-service
+
+  acc-organization-service:
+    build:
+      context: ./backend
+      args:
+        MODULE: acc-organization-service
+    ports:
+      - "8086:8086"
+    environment:
+      SERVICES_ADAPTER_URL: http://acc-data-adapter-service:8085
+    depends_on:
+      - acc-data-adapter-service
 
   frontend:
     build:
@@ -20,4 +85,4 @@ services:
     ports:
       - "4200:80"
     depends_on:
-      - backend
+      - acc-bff-service

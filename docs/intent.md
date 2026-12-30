@@ -12,7 +12,7 @@ Accountable is a private, local-first sales CRM for one salesperson. The MVP rep
 - Provide a drag-and-drop pipeline that changes deal stages and preserves card order.
 - Keep all changes in local persistent storage across browser refreshes and application restarts.
 - Include realistic sample data and a documented reset command.
-- Use Angular 22, Spring Boot microservices with Spring Reactive, Liquibase, Docker, Vitest and Playwright.
+- Use Angular 22, one Spring Boot application with Spring Reactive, Liquibase, Docker, Vitest and Playwright.
 - Ensure the MVP is usable end to end without internet access.
 
 ## Non-Goals

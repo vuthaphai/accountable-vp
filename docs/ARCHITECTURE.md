@@ -5,7 +5,13 @@
 ```text
 accountable-vp/
 ├── frontend/       # Angular application
-├── backend/        # Spring Boot reactive application
+├── backend/
+│   ├── acc-bff-service/
+│   ├── acc-auth-service/
+│   ├── acc-data-adapter-service/
+│   ├── acc-dashboard-service/
+│   ├── acc-deal-service/
+│   └── acc-organization-service/
 ├── e2e/            # Playwright browser tests
 ├── docs/           # Product, architecture and project documentation
 ├── scripts/        # Local development and data utilities
@@ -19,44 +25,47 @@ Framework-specific folder conventions are documented in:
 
 ## Application Boundary
 
-The Angular frontend communicates with the Spring backend through JSON REST APIs. The browser does not access PostgreSQL or Liquibase directly.
+The Angular frontend communicates with `acc-bff-service` through JSON REST APIs. The browser does not access PostgreSQL or Liquibase directly.
 
 ```text
 Browser
   -> Angular / Nginx
-  -> Spring WebFlux API
-  -> R2DBC
+  -> acc-bff-service
+      -> acc-auth-service
+      -> acc-dashboard-service
+      -> acc-deal-service
+      -> acc-organization-service
+  -> acc-data-adapter-service
   -> PostgreSQL
 ```
 
-In Docker, Nginx serves the built Angular application and proxies `/api` requests to the Spring backend.
+In Docker, Nginx serves the built Angular application and proxies `/api` requests to `acc-bff-service`.
 
 ## Backend Boundary
 
-The backend starts as one deployable Spring Boot application organized by package-by-layer:
+The backend contains six independent Spring Boot services:
 
-- `controller/`: REST endpoints and HTTP mapping.
-- `service/` and `service/impl/`: business rules and implementations.
-- `repository/`: R2DBC persistence.
-- `entity/`: database records.
-- `dto/`: API requests and responses.
-- `mapper/`: entity/DTO conversion.
-- `exception/` and `config/`: cross-cutting concerns.
+- `acc-bff-service`: frontend-facing API and aggregation.
+- `acc-auth-service`: authentication and authorization.
+- `acc-data-adapter-service`: sole PostgreSQL, R2DBC and Liquibase owner.
+- `acc-dashboard-service`: dashboard figures and summaries.
+- `acc-deal-service`: deal and pipeline business rules.
+- `acc-organization-service`: organization business rules.
 
-Do not split package-by-feature folders inside the backend.
+Each service uses package-by-layer structure. Do not add package-by-feature folders inside a service.
 
 ## Data and Persistence
 
 - PostgreSQL persists application data.
 - Liquibase creates and updates the schema.
-- The Spring backend uses Spring Data R2DBC and Liquibase for PostgreSQL.
+- `acc-data-adapter-service` uses Spring Data R2DBC and Liquibase for PostgreSQL.
 - The frontend uses the API and never writes SQL or database files.
 - Tests use isolated databases and must not change the user's data.
 
 ## Build and Runtime
 
 - `npm run dev` starts the frontend and backend development processes.
-- Docker Compose coordinates Angular, the backend and PostgreSQL.
+- Docker Compose coordinates Angular, the six backend services and PostgreSQL.
 - Angular's development server is used only during local frontend development.
 - Nginx serves the compiled Angular files in Docker.
 

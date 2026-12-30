@@ -9,12 +9,12 @@ The result must run locally without internet access. One command starts the fron
 ## 2. Repository Layout
 
 - `frontend/`: Angular 22 application.
-- `backend/`: Java Spring Boot reactive microservices.
+- `backend/`: six Java Spring Boot reactive services organized by package-by-layer.
 - `e2e/`: Playwright Test browser tests.
 - `package.json` at the repository root: development, test and seed commands.
 - `docs/`: project intent, architecture decisions, status and brand guidance.
 
-The frontend and backend boundaries are separate, but Docker Compose may run them as local containers when containerized development is used.
+The frontend and backend boundaries are separate. The backend consists of `acc-bff-service`, `acc-auth-service`, `acc-data-adapter-service`, `acc-dashboard-service`, `acc-deal-service` and `acc-organization-service`.
 
 ## 3. Technology
 
@@ -22,7 +22,7 @@ Follow `docs/TECH_STACK.md`:
 
 - Angular 22 and TypeScript for the frontend.
 - Vitest for frontend unit tests.
-- Java Spring Boot microservices with Spring Reactive for the backend.
+- Six Spring Boot services with Spring Reactive for the backend.
 - Liquibase for schema migrations.
 - Docker for local containerized execution.
 - Playwright Test for end-to-end tests.

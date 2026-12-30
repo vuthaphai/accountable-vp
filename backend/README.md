@@ -1,41 +1,128 @@
 # Backend
 
-## Package-by-Layer Structure
+## Services
 
-The backend uses package-by-layer structure:
-
-```text
-src/main/java/com/accountable/backend/
-├── controller/
-├── service/
-│   └── impl/
-├── repository/
-├── entity/
-├── dto/
-├── mapper/
-├── exception/
-├── config/
-└── AccountableApplication.java
-```
-
-Use service interfaces and `impl/` only when a real implementation boundary or multiple implementations requires them. Keep one simple service implementation when no alternative is needed.
-
-Example:
+The backend is organized as six service folders:
 
 ```text
-controller/DealController.java
-service/DealService.java
-service/impl/DealServiceImpl.java
-repository/DealRepository.java
-entity/DealEntity.java
-dto/DealRequest.java
-dto/DealResponse.java
-mapper/DealMapper.java
+backend/
+├── acc-bff-service/
+├── acc-auth-service/
+├── acc-data-adapter-service/
+├── acc-dashboard-service/
+├── acc-deal-service/
+└── acc-organization-service/
 ```
+
+### `acc-bff-service`
+
+Frontend-facing service. Aggregates and adapts responses for Angular.
+
+```text
+acc-bff-service/
+└── src/main/java/com/accountable/bff/
+    ├── controller/
+    ├── service/
+    ├── dto/
+    ├── mapper/
+    ├── exception/
+    └── config/
+```
+
+### `acc-auth-service`
+
+Authentication and authorization service.
+
+```text
+acc-auth-service/
+└── src/main/java/com/accountable/auth/
+    ├── controller/
+    ├── service/
+    ├── dto/
+    ├── mapper/
+    ├── exception/
+    └── config/
+```
+
+### `acc-data-adapter-service`
+
+The only database-facing service. It owns PostgreSQL credentials, R2DBC access and Liquibase migrations.
+
+```text
+acc-data-adapter-service/
+└── src/main/java/com/accountable/adapter/
+    ├── controller/
+    ├── service/
+    ├── repository/
+    ├── entity/
+    ├── dto/
+    ├── mapper/
+    ├── exception/
+    └── config/
+```
+
+The adapter exposes business-oriented operations. It must not accept arbitrary SQL or expose unrestricted entity operations.
+
+### `acc-dashboard-service`
+
+Calculates dashboard figures, pipeline summaries and chart data.
+
+```text
+acc-dashboard-service/
+└── src/main/java/com/accountable/dashboard/
+    ├── controller/
+    ├── service/
+    ├── dto/
+    ├── mapper/
+    ├── exception/
+    └── config/
+```
+
+### `acc-deal-service`
+
+Owns deal and pipeline business rules.
+
+```text
+acc-deal-service/
+└── src/main/java/com/accountable/deal/
+    ├── controller/
+    ├── service/
+    ├── repository/
+    ├── entity/
+    ├── dto/
+    ├── mapper/
+    ├── exception/
+    └── config/
+```
+
+### `acc-organization-service`
+
+Owns organizations and organization-related behavior.
+
+```text
+acc-organization-service/
+└── src/main/java/com/accountable/organization/
+    ├── controller/
+    ├── service/
+    ├── repository/
+    ├── entity/
+    ├── dto/
+    ├── mapper/
+    ├── exception/
+    └── config/
+```
+
+## Package-by-Layer Convention
+
+Each service uses package-by-layer structure. It does not add package-by-feature folders inside the service.
+
+Use `controller/`, `service/`, `repository/`, `entity/`, `dto/`, `mapper/`, `exception/` and `config/` consistently. Use `service/impl/` only when an implementation interface has a real integration or implementation boundary.
+
+The service folders are service boundaries. The current monolithic Java implementation may remain in `backend/src/` until each service is scaffolded and migrated.
 
 ## Utilities and Error Handling
 
-Place reusable utilities and application-wide concerns in `common/`:
+Place reusable utilities and application-wide concerns in `common/` when they are needed by a service:
 
 ```text
 common/
@@ -59,9 +146,9 @@ Typical statuses:
 ## Persistence
 
 - PostgreSQL is the system of record.
-- Liquibase owns schema creation and changes.
-- Changelogs are in `src/main/resources/db/changelog/`.
-- Spring Data R2DBC provides reactive database access.
+- `acc-data-adapter-service` owns PostgreSQL credentials.
+- `acc-data-adapter-service` owns Liquibase migrations and R2DBC access.
+- Domain services call business-oriented adapter APIs rather than SQL or R2DBC.
 - Docker uses host PostgreSQL at `host.docker.internal:5432`.
 
 ## API Conventions
@@ -76,20 +163,21 @@ Typical statuses:
 ## Development
 
 ```bash
-mvn spring-boot:run
+mvn -f acc-bff-service/pom.xml spring-boot:run
 ```
 
-The backend listens on port `8080`.
+Run each service with its own Maven project and port. Docker Compose should start the complete service set.
 
 ## Tests
 
-Place Spring tests under `src/test/java/com/accountable/backend/` and mirror the package-by-layer structure:
+Place Spring tests under each service and mirror its package-by-layer structure:
 
 ```text
-src/test/java/com/accountable/backend/
-├── controller/DealControllerTests.java
-├── service/DealServiceTests.java
-├── repository/DealRepositoryTests.java
+acc-deal-service/
+├── src/test/java/com/accountable/deal/
+│   ├── controller/DealControllerTests.java
+│   ├── service/DealServiceTests.java
+│   └── repository/DealRepositoryTests.java
 └── src/test/resources/application-test.properties
 ```
 

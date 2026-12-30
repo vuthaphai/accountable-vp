@@ -7,7 +7,7 @@ Implement the approved Accountable MVP on `feature/sales-pipeline-tracker`. The 
 ## Technical Context
 
 - Frontend: Angular 22, TypeScript, Vitest.
-- Backend: Java Spring Boot microservice, Spring Reactive, Maven.
+- Backend: one Java Spring Boot application, Spring Reactive, Maven, package-by-layer.
 - Persistence: local relational database with Liquibase.
 - Local execution: npm scripts and Docker Compose.
 - Browser testing: Playwright Test.
