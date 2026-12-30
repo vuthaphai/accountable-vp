@@ -1,0 +1,18 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <span>Accountable</span>
+    </div>
+    <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/organizations" routerLinkActive="active">Organizations</a>
+      <a routerLink="/contacts" routerLinkActive="active">Contacts</a>
+      <a routerLink="/deals" routerLinkActive="active">Deals</a>
+      <a routerLink="/pipeline" routerLinkActive="active">Pipeline</a>
+    </nav>
+  </aside>
+  <main class="workspace">
+    <router-outlet />
+  </main>
+</div>

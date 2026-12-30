@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-accountable-schema
+      author: copilot
+      changes:
+        - sqlFile:
+            path: db/changelog/001-create-schema.sql
+            splitStatements: true
+            endDelimiter: ";"

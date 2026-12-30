@@ -1,0 +1,17 @@
+batch:
+  status: partial
+  tests:
+    backend: PASS
+    angular_typescript: PASS
+    angular_browser_build: BLOCKED
+    playwright: NOT_RUN
+  warnings:
+    - severity: HIGH
+      message: "Windows Application Control blocks the downloaded esbuild executable, preventing Angular and Playwright browser builds in this environment."
+  runtime:
+    spring_boot:
+      status: PASS
+      port: 8080
+      organizations: 3
+      contacts: 3
+      deals: 5

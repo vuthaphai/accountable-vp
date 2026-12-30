@@ -1,0 +1,25 @@
+.app-shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.sidebar { background: var(--midnight); color: var(--white); padding: 24px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; margin-bottom: 32px; }
+.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--primary); color: var(--midnight); }
+.sidebar nav { display: grid; gap: 6px; }
+.sidebar a { color: #dbe7e9; text-decoration: none; padding: 11px 12px; border-radius: 9px; }
+.sidebar a.active { background: rgba(6, 214, 160, 0.16); color: var(--white); }
+.workspace { padding: 28px 32px; min-width: 0; }
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.page-header h1 { margin: 0; font-size: 30px; }
+.panel { background: var(--white); border-radius: 16px; padding: 18px; box-shadow: 0 8px 24px rgba(7,59,76,.05); }
+.metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.metric { background: var(--white); border-radius: 16px; padding: 18px; }
+.metric-label { color: #667b82; font-size: 13px; }
+.metric-value { font: 600 25px "JetBrains Mono", monospace; margin-top: 8px; }
+.toolbar { display: flex; gap: 10px; margin-bottom: 14px; }
+input, select, textarea { border: 1px solid #dce6e8; border-radius: 8px; padding: 10px 12px; font: inherit; background: white; }
+.toolbar input { min-width: 280px; }
+button { border: 0; border-radius: 8px; padding: 9px 12px; background: var(--primary); color: var(--midnight); font-weight: 700; cursor: pointer; }
+button.secondary { background: #e5edef; }
+button.danger { background: var(--highlight); color: white; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #edf2f3; }
+th { font-size: 12px; color: #667b82; text-transform: uppercase; }
+tbody tr:hover { background: #f8fbfb; }

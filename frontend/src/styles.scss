@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+  --primary: #06d6a0;
+  --secondary: #ffc145;
+  --tertiary: #f78c6b;
+  --information: #118ab2;
+  --highlight: #ef476f;
+  --midnight: #073b4c;
+  --page: #f0f4f5;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "Instrument Sans", sans-serif;
+  color: var(--midnight);
+  background: var(--page);
+}

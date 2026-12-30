@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      SPRING_R2DBC_URL: r2dbc:postgresql://host.docker.internal:5432/accountable
+      SPRING_R2DBC_USERNAME: postgres
+      SPRING_R2DBC_PASSWORD: Vp123456
+      SPRING_LIQUIBASE_URL: jdbc:postgresql://host.docker.internal:5432/accountable
+      SPRING_LIQUIBASE_USERNAME: postgres
+      SPRING_LIQUIBASE_PASSWORD: Vp123456
+    ports:
+      - "8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend

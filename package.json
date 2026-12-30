@@ -1,0 +1,18 @@
+{
+  "name": "accountable",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "e2e"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c blue,green \"mvn -f backend/pom.xml spring-boot:run\" \"npm run start --workspace=frontend\"",
+    "build": "npm run build --workspace=frontend && mvn -f backend/pom.xml package",
+    "test": "npm run test --workspace=frontend && mvn -f backend/pom.xml test && npm run e2e",
+    "seed": "node scripts/seed.mjs",
+    "e2e": "npm run test --workspace=e2e"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
