@@ -20,6 +20,7 @@
 - Documented the backend package-by-layer, utility, error-handling and test structure.
 - Added the six backend service folders and package-by-layer documentation.
 - Added README boundaries for `acc-bff-service`, `acc-auth-service`, `acc-data-adapter-service`, `acc-dashboard-service`, `acc-deal-service` and `acc-organization-service`.
+- Removed obsolete `backend/src/` and `backend/data/` directories.
 - Created runnable Spring Boot modules for all six backend services.
 - Added Docker Compose builds and ports for all six backend services.
 - Verified BFF dashboard, organizations and follow-up routes through Docker.

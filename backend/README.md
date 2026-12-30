@@ -118,7 +118,6 @@ Each service uses package-by-layer structure. It does not add package-by-feature
 
 Use `controller/`, `service/`, `repository/`, `entity/`, `dto/`, `mapper/`, `exception/` and `config/` consistently. Use `service/impl/` only when an implementation interface has a real integration or implementation boundary.
 
-The service folders are service boundaries. The current monolithic Java implementation may remain in `backend/src/` until each service is scaffolded and migrated.
 
 ## Utilities and Error Handling
 
